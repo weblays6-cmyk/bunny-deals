@@ -471,6 +471,15 @@
       .pay-option.selected { border-color: var(--brand); background: var(--brand-tint); }
       .pay-option b { display: block; font-size: .98rem; }
       .pay-option span { font-size: .85rem; color: var(--ink-soft); }
+      .pay-save-note {
+        margin: .7rem 0 0;
+        font-size: .88rem;
+        font-weight: 600;
+        color: var(--brand-dark);
+        background: var(--brand-tint);
+        border-radius: 8px;
+        padding: .55rem .8rem;
+      }
       .sum-item { display: flex; gap: .8rem; margin-bottom: .9rem; }
       .sum-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #fff; flex: none; }
       .sum-item p { margin: 0; font-weight: 600; font-size: .92rem; line-height: 1.35; }
@@ -749,6 +758,7 @@
                     <span><b>Cash on Delivery</b><span>No advance payment — pay in cash when your order arrives.</span></span>
                   </label>
                 </div>
+                <p class="pay-save-note">Pay via UPI and get ₹10 OFF on every product. COD orders carry extra charges.</p>
               </div>
               <button class="btn-primary" id="toPaymentBtn" type="submit">Continue to Payment &rarr;</button>
             </form>
@@ -769,7 +779,7 @@
             </div>
             <div id="payCod" hidden>
               <p class="cod-big">Pay <b id="codAmount"></b> in cash when your order is delivered.</p>
-              <p class="cod-sub">No scanner, no advance payment. Just keep the cash ready when the delivery arrives at your doorstep.</p>
+              <p class="cod-sub">No scanner, no advance payment. Just keep the cash ready when the delivery arrives at your doorstep. This amount includes the COD charges.</p>
             </div>
             <button class="btn-primary" id="placeOrderBtn" type="button">Place Order</button>
             <button class="btn-ghost" id="backToDetails" type="button">&larr; Edit details</button>
@@ -789,6 +799,8 @@
             <div class="sum-row"><span>Price</span><span id="sumPrice"></span></div>
             <div class="sum-row"><span>Quantity</span><span id="sumQty"></span></div>
             <div class="sum-row"><span>Delivery (5–7 days)</span><span class="free">FREE</span></div>
+            <div class="sum-row" id="sumCodRow" hidden><span>COD charges</span><span id="sumCodAmt"></span></div>
+            <div class="sum-row" id="sumUpiRow" hidden><span>UPI discount</span><span id="sumUpiAmt"></span></div>
             <div class="sum-row total"><span>Total</span><span id="sumTotal"></span></div>
           </div>
           <p class="sum-note">Delivery in 5–7 days, all over India. Pay by UPI now, or cash on delivery.</p>
@@ -819,7 +831,6 @@
 
     <footer>
       <span><b>Bunny Deals</b> · Budget home, kitchen &amp; fashion finds, sold from Hyderabad.</span>
-      <span>Ratings shown are from the products&rsquo; Meesho listings.</span>
     </footer>
 
     <script>
@@ -860,7 +871,9 @@
       ];
 
       var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSchB-I7cbANcAcDvavJ3Vo1luzBdQyfIZEXH5thBuNhzQA8Ng/formResponse";
+      var SCREENSHOT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScyDcuKgA5SeUMmpxH_qQz3XdgbS6iSas8-aTLrYD9eFSMQCQ/viewform";
       var UPI_ID = "Q213474665@ybl";
+      var UPI_DISCOUNT_PER_UNIT = 10;
       var MESSENGER_URL = "https://m.me/polagani.victorpaul.50";
 
       function stars(r) {
@@ -979,8 +992,8 @@
           rateRow.innerHTML =
             '<span class="rate-badge">' + p.rating.toFixed(1) + " ★</span>" +
             '<span class="stars" aria-hidden="true">' + stars(p.rating) + "</span>" +
-            '<span class="rate-count">' + (p.ratings || "") + " on Meesho</span>";
-          rateSummary.innerHTML = "<b>Rating summary:</b> rated <b>" + p.rating.toFixed(1) + " out of 5</b>" + (p.ratings ? " from " + p.ratings + " on this product&rsquo;s Meesho listing." : ".");
+            '<span class="rate-count">' + (p.ratings || "") + "</span>";
+          rateSummary.innerHTML = "<b>Rating summary:</b> rated <b>" + p.rating.toFixed(1) + " out of 5</b>" + (p.ratings ? " based on " + p.ratings + " from our customers." : ".");
           rateSummary.hidden = false;
         } else {
           rateRow.innerHTML = '<span class="rate-count">New arrival — be the first to order</span>';
@@ -1011,7 +1024,15 @@
         var r = document.querySelector('input[name="paymethod"]:checked');
         return r ? r.value : "UPI";
       }
-      function total() { return current.price * qty(); }
+      function itemsTotal() { return current.price * qty(); }
+      function codCharge() {
+        if (payMethod() !== "COD") return 0;
+        var t = itemsTotal();
+        var pct = t < 500 ? 5 : t < 1000 ? 3 : t < 1500 ? 2 : t < 2000 ? 1.5 : 1;
+        return Math.round(t * pct / 100);
+      }
+      function upiDiscount() { return payMethod() === "UPI" ? UPI_DISCOUNT_PER_UNIT * qty() : 0; }
+      function total() { return itemsTotal() + codCharge() - upiDiscount(); }
 
       function updateSummary() {
         document.getElementById("sumImg").src = current.img;
@@ -1020,6 +1041,12 @@
         document.getElementById("sumCode").textContent = current.code;
         document.getElementById("sumPrice").textContent = inr(current.price);
         document.getElementById("sumQty").textContent = qty();
+        var cc = codCharge();
+        document.getElementById("sumCodRow").hidden = cc === 0;
+        document.getElementById("sumCodAmt").textContent = inr(cc);
+        var ud = upiDiscount();
+        document.getElementById("sumUpiRow").hidden = ud === 0;
+        document.getElementById("sumUpiAmt").textContent = "−" + inr(ud);
         document.getElementById("sumTotal").textContent = inr(total());
       }
 
@@ -1050,7 +1077,10 @@
         document.getElementById("optCod").classList.toggle("selected", payMethod() === "COD");
       }
       var payRadios = document.querySelectorAll('input[name="paymethod"]');
-      for (var i = 0; i < payRadios.length; i++) payRadios[i].addEventListener("change", syncPayOptions);
+      for (var i = 0; i < payRadios.length; i++) payRadios[i].addEventListener("change", function () {
+        syncPayOptions();
+        if (current) updateSummary();
+      });
 
       function setInvalid(id, bad) {
         document.getElementById(id).classList.toggle("invalid", bad);
@@ -1081,6 +1111,8 @@
           name: current.name,
           qty: qty(),
           amount: total(),
+          codFee: codCharge(),
+          upiDisc: upiDiscount(),
           custName: name,
           phone: phone,
           address: address,
@@ -1115,7 +1147,20 @@
         }
       }
 
+      function screenshotFormUrl() {
+        var phone = (order && order.phone) || cleanPhone(document.getElementById("inPhone").value);
+        return phone
+          ? SCREENSHOT_FORM_URL + "?usp=pp_url&entry.2001733403=" + encodeURIComponent(phone)
+          : SCREENSHOT_FORM_URL;
+      }
+      function refreshScreenshotLinks() {
+        var url = screenshotFormUrl();
+        var links = document.querySelectorAll(".btn-upload");
+        for (var i = 0; i < links.length; i++) links[i].href = url;
+      }
+
       function showPayment() {
+        refreshScreenshotLinks();
         var isUpi = order.pay === "UPI";
         document.getElementById("payUpi").hidden = !isUpi;
         document.getElementById("payCod").hidden = isUpi;
@@ -1160,6 +1205,8 @@
         return "New Order — Bunny Deals\n" +
           "Product: " + o.name + " (" + o.code + ")\n" +
           "Quantity: " + o.qty + "\n" +
+          (o.pay === "COD" ? "COD charges: " + inr(o.codFee) + "\n" : "") +
+          (o.pay === "UPI" ? "UPI discount: −" + inr(o.upiDisc) + "\n" : "") +
           "Amount: " + inr(o.amount) + "\n" +
           "Name: " + o.custName + "\n" +
           "Phone: " + o.phone + "\n" +
@@ -1169,12 +1216,15 @@
       }
 
       function showSuccess(o) {
+        refreshScreenshotLinks();
         document.getElementById("sucName").textContent = o.custName.split(" ")[0];
         document.getElementById("sucSummary").innerHTML =
           '<div class="sum-row"><span>Product</span><span>' + o.name + " (" + o.code + ")</span></div>" +
           '<div class="sum-row"><span>Quantity</span><span>' + o.qty + "</span></div>" +
           '<div class="sum-row"><span>Delivery</span><span>5–7 days · ' + o.pincode + "</span></div>" +
           '<div class="sum-row"><span>Payment</span><span>' + (o.pay === "UPI" ? "UPI (Online)" : "Cash on Delivery") + "</span></div>" +
+          (o.pay === "COD" ? '<div class="sum-row"><span>COD charges</span><span>' + inr(o.codFee) + "</span></div>" : "") +
+          (o.pay === "UPI" ? '<div class="sum-row"><span>UPI discount</span><span>−' + inr(o.upiDisc) + "</span></div>" : "") +
           '<div class="sum-row total"><span>Total amount</span><span>' + inr(o.amount) + "</span></div>";
         document.getElementById("orderText").value = orderText(o);
         document.getElementById("sucScreenshotWarn").hidden = o.pay !== "UPI";
