@@ -62,9 +62,9 @@
         box-shadow: 0 2px 10px rgba(0,0,0,.18);
       }
       .topbar-inner {
-        max-width: 1200px;
+        max-width: 1600px;
         margin: 0 auto;
-        padding: .65rem 1rem;
+        padding: .65rem 1.5rem;
         display: flex;
         align-items: center;
         gap: 1rem;
@@ -130,9 +130,9 @@
         border-bottom: 1px solid var(--line);
       }
       .trust-inner {
-        max-width: 1200px;
+        max-width: 1600px;
         margin: 0 auto;
-        padding: .55rem 1rem;
+        padding: .55rem 1.5rem;
         display: flex;
         gap: 1.4rem;
         flex-wrap: wrap;
@@ -144,7 +144,7 @@
       .trust svg { flex: none; }
 
       /* ---------- Layout ---------- */
-      .wrap { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+      .wrap { max-width: 1600px; margin: 0 auto; padding: 1rem 1.5rem; }
       .hero-line {
         display: flex;
         align-items: baseline;
@@ -283,9 +283,9 @@
       .steps b { color: var(--ink); display: block; font-size: .98rem; }
 
       footer {
-        max-width: 1200px;
+        max-width: 1600px;
         margin: 0 auto;
-        padding: 1.4rem 1rem 2.2rem;
+        padding: 1.4rem 1.5rem 2.2rem;
         color: var(--ink-soft);
         font-size: .85rem;
         display: flex;
@@ -495,6 +495,34 @@
       .sum-row.total span:first-child { color: var(--ink); }
       .sum-row .free { color: var(--brand); font-weight: 700; }
       .sum-note { font-size: .83rem; color: var(--ink-soft); margin: .7rem 0 0; }
+      .coupon-box { margin-bottom: 1rem; }
+      .coupon-box label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: .35rem; }
+      .coupon-row { display: flex; gap: .5rem; }
+      .coupon-row input {
+        flex: 1; min-width: 0;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        padding: .6rem .8rem;
+        font-size: 1rem;
+        text-transform: uppercase;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .coupon-row input:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
+      .coupon-row button {
+        border: 0;
+        background: var(--brand);
+        color: var(--brand-ink);
+        font-weight: 700;
+        border-radius: 8px;
+        padding: 0 1.15rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+      }
+      .coupon-row button:hover { background: var(--brand-dark); }
+      .coupon-msg { font-size: .85rem; font-weight: 600; margin: .45rem 0 0; }
+      .coupon-msg.ok { color: var(--brand); }
+      .coupon-msg.bad { color: var(--danger); }
 
       /* ---------- Payment step ---------- */
       .pay-amount { font-size: 1.05rem; margin: 0 0 .8rem; }
@@ -603,6 +631,10 @@
       .copy-done { color: var(--brand); font-weight: 700; font-size: .85rem; min-height: 1.2rem; margin-top: .4rem; }
 
       @media (max-width: 760px) {
+        .wrap { padding-left: 1rem; padding-right: 1rem; }
+        .trust-inner { padding-left: 1rem; padding-right: 1rem; }
+        footer { padding-left: 1rem; padding-right: 1rem; }
+        .topbar-inner { padding-left: 1rem; padding-right: 1rem; }
         .detail-grid { grid-template-columns: 1fr; gap: 1.1rem; }
         .co-grid { grid-template-columns: 1fr; }
         .field-row { grid-template-columns: 1fr; }
@@ -619,6 +651,11 @@
         .wrap { padding: .8rem; }
         .rating { flex-direction: column; align-items: flex-start; gap: .15rem; font-size: .8rem; }
         .panel { padding: 1rem .9rem 1.1rem; }
+      }
+
+      /* ---------- Very wide screens: fluid width ---------- */
+      @media (min-width: 1700px) {
+        .wrap, .topbar-inner, .trust-inner, footer { max-width: 94vw; }
       }
 
       /* ---------- Share button ---------- */
@@ -771,7 +808,7 @@
         .size-chip { min-height: 44px; padding: .55rem 1rem; }
         .rev-head { grid-template-columns: 1fr; gap: .8rem; }
         .related-grid { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
-        .field input[type="text"], .field input[type="tel"], .field textarea, .field select { font-size: 16px; }
+        .field input[type="text"], .field input[type="tel"], .field textarea, .field select, .coupon-row input { font-size: 16px; }
         .qr-wrap { max-width: min(280px, 92vw); width: 100%; }
         .bottom-nav {
           display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -1019,11 +1056,20 @@
               <p class="sum-code">Product code: <span id="sumCode"></span></p>
             </div>
           </div>
+          <div class="coupon-box">
+            <label for="inCoupon">Have a coupon code?</label>
+            <div class="coupon-row">
+              <input type="text" id="inCoupon" placeholder="e.g. SAVE20-1234" autocomplete="off" />
+              <button type="button" id="applyCouponBtn">Apply</button>
+            </div>
+            <p class="coupon-msg" id="couponMsg" hidden></p>
+          </div>
           <div class="sum-rows">
             <div class="sum-row"><span>Price</span><span id="sumPrice"></span></div>
             <div class="sum-row" id="sumSizeRow" hidden><span>Size</span><span id="sumSize"></span></div>
             <div class="sum-row"><span>Quantity</span><span id="sumQty"></span></div>
             <div class="sum-row"><span>Delivery (5–7 days)</span><span class="free">FREE</span></div>
+            <div class="sum-row" id="sumCouponRow" hidden><span>Coupon discount</span><span id="sumCouponAmt"></span></div>
             <div class="sum-row" id="sumCodRow" hidden><span>COD charges</span><span id="sumCodAmt"></span></div>
             <div class="sum-row" id="sumUpiRow" hidden><span>UPI discount</span><span id="sumUpiAmt"></span></div>
             <div class="sum-row total"><span>Total</span><span id="sumTotal"></span></div>
@@ -1842,14 +1888,78 @@
         return r ? r.value : "UPI";
       }
       function itemsTotal() { return unitPrice() * qty(); }
+      function couponDiscount() { return appliedCoupon ? appliedCoupon.perItem * qty() : 0; }
+      function postCouponTotal() { return itemsTotal() - couponDiscount(); }
       function codCharge() {
         if (payMethod() !== "COD") return 0;
-        var t = itemsTotal();
+        var t = postCouponTotal();
         var pct = t < 500 ? 5 : t < 1000 ? 3 : t < 1500 ? 2 : t < 2000 ? 1.5 : 1;
         return Math.round(t * pct / 100);
       }
       function upiDiscount() { return payMethod() === "UPI" ? UPI_DISCOUNT_PER_UNIT * qty() : 0; }
-      function total() { return itemsTotal() + codCharge() - upiDiscount(); }
+      function total() { return postCouponTotal() + codCharge() - upiDiscount(); }
+
+      /* ---------- Coupon code ---------- */
+      var appliedCoupon = null;
+      var couponAttempted = false;
+      var couponInput = document.getElementById("inCoupon");
+      var couponMsg = document.getElementById("couponMsg");
+
+      function showCouponMsg(text, ok) {
+        couponMsg.textContent = text;
+        couponMsg.hidden = !text;
+        couponMsg.className = "coupon-msg " + (ok ? "ok" : "bad");
+      }
+      function validateCoupon() {
+        var code = couponInput.value.trim().toUpperCase();
+        if (couponInput.value !== code) couponInput.value = code;
+        var phone = cleanPhone(document.getElementById("inPhone").value);
+        var m = /^(SAVE20|SAVE30)-(\d{4})$/.exec(code);
+        var perItem = 0;
+        if (m && phone && phone.slice(-4) === m[2]) perItem = m[1] === "SAVE20" ? 20 : 30;
+        if (perItem) {
+          appliedCoupon = { code: code, perItem: perItem };
+          showCouponMsg("Coupon applied: −₹" + perItem + " per item", true);
+        } else {
+          appliedCoupon = null;
+          showCouponMsg("Invalid coupon code", false);
+        }
+        onCouponChanged();
+      }
+      function revalidateCoupon() {
+        if (!couponAttempted) return;
+        if (!couponInput.value.trim()) {
+          appliedCoupon = null;
+          couponAttempted = false;
+          showCouponMsg("", true);
+          onCouponChanged();
+          return;
+        }
+        validateCoupon();
+      }
+      function onCouponChanged() {
+        if (current) updateSummary();
+        if (order && !document.getElementById("stepPayment").hidden) {
+          var o = readDetails();
+          if (o) {
+            order = o;
+            if (order.pay === "UPI") {
+              document.getElementById("upiAmount").textContent = inr(order.amount);
+              drawQR(order.amount);
+            } else {
+              document.getElementById("codAmount").textContent = inr(order.amount);
+            }
+            refreshScreenshotLinks();
+          }
+        }
+      }
+      document.getElementById("applyCouponBtn").addEventListener("click", function () {
+        couponAttempted = true;
+        validateCoupon();
+      });
+      couponInput.addEventListener("input", function () {
+        if (couponAttempted) revalidateCoupon();
+      });
 
       function updateSummary() {
         document.getElementById("sumImg").src = current.img;
@@ -1865,6 +1975,9 @@
           sizeRow.hidden = true;
         }
         document.getElementById("sumQty").textContent = qty();
+        var cd = couponDiscount();
+        document.getElementById("sumCouponRow").hidden = cd === 0;
+        document.getElementById("sumCouponAmt").textContent = "−" + inr(cd);
         var cc = codCharge();
         document.getElementById("sumCodRow").hidden = cc === 0;
         document.getElementById("sumCodAmt").textContent = inr(cc);
@@ -1890,6 +2003,10 @@
       function startCheckout(p) {
         current = p;
         order = null;
+        appliedCoupon = null;
+        couponAttempted = false;
+        couponInput.value = "";
+        showCouponMsg("", true);
         updateSummary();
         setStep(1);
         showView("view-checkout");
@@ -1922,6 +2039,7 @@
         var cleaned = cleanPhone(phoneInput.value);
         if (phoneInput.value !== cleaned) phoneInput.value = cleaned;
         if (cleaned.length === 10) document.getElementById("f-phone").classList.remove("invalid");
+        revalidateCoupon();
       });
       function readDetails() {
         var name = document.getElementById("inName").value.trim();
@@ -1936,12 +2054,13 @@
         if (!ok) return null;
         return {
           code: current.code,
-          name: current.name + (selectedSize ? " (Size: " + selectedSize.size + ")" : ""),
+          name: current.name + (selectedSize ? " (Size: " + selectedSize.size + ")" : "") + (appliedCoupon ? " (Coupon: " + appliedCoupon.code + ")" : ""),
           size: selectedSize ? selectedSize.size : null,
           qty: qty(),
           amount: total(),
           codFee: codCharge(),
           upiDisc: upiDiscount(),
+          couponDisc: couponDiscount(),
           custName: name,
           phone: phone,
           address: address,
@@ -2046,6 +2165,7 @@
         return "New Order — Bunny Deals\n" +
           "Product: " + o.name + " (" + o.code + ")\n" +
           "Quantity: " + o.qty + "\n" +
+          (o.couponDisc ? "Coupon discount: −" + inr(o.couponDisc) + "\n" : "") +
           (o.pay === "COD" ? "COD charges: " + inr(o.codFee) + "\n" : "") +
           (o.pay === "UPI" ? "UPI discount: −" + inr(o.upiDisc) + "\n" : "") +
           "Amount: " + inr(o.amount) + "\n" +
@@ -2067,6 +2187,7 @@
           '<div class="sum-row"><span>Quantity</span><span>' + o.qty + "</span></div>" +
           '<div class="sum-row"><span>Delivery</span><span>5–7 days · ' + o.pincode + "</span></div>" +
           '<div class="sum-row"><span>Payment</span><span>' + (o.pay === "UPI" ? "UPI (Online)" : "Cash on Delivery") + "</span></div>" +
+          (o.couponDisc ? '<div class="sum-row"><span>Coupon discount</span><span>−' + inr(o.couponDisc) + "</span></div>" : "") +
           (o.pay === "COD" ? '<div class="sum-row"><span>COD charges</span><span>' + inr(o.codFee) + "</span></div>" : "") +
           (o.pay === "UPI" ? '<div class="sum-row"><span>UPI discount</span><span>−' + inr(o.upiDisc) + "</span></div>" : "") +
           '<div class="sum-row total"><span>Total amount</span><span>' + inr(o.amount) + "</span></div>";
