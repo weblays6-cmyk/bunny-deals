@@ -815,7 +815,7 @@
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
         <h1>Order received!</h1>
-        <p>Thank you, <b id="sucName"></b>. Your order is received — we will confirm it on Messenger shortly. Expected delivery: 5–7 days.</p>
+        <p>Thank you, <b id="sucName"></b>. <span id="sucMsg">Your order is received — we will confirm it on Messenger shortly. Expected delivery: 5–7 days.</span></p>
         <div class="sum-rows" id="sucSummary"></div>
         <label class="order-text-label" for="orderText">Your order details — copy &amp; send on Messenger</label>
         <textarea id="orderText" rows="10" readonly></textarea>
@@ -1151,7 +1151,19 @@
       }
 
       function screenshotFormUrl() {
-        var phone = (order && order.phone) || cleanPhone(document.getElementById("inPhone").value);
+        if (order) {
+          return SCREENSHOT_FORM_URL + "?usp=pp_url" +
+            "&entry.2001733403=" + encodeURIComponent(order.phone) +
+            "&entry.351357980=" + encodeURIComponent(order.code) +
+            "&entry.1066129655=" + encodeURIComponent(order.name) +
+            "&entry.1158213608=" + encodeURIComponent(String(order.qty)) +
+            "&entry.1686885920=" + encodeURIComponent(String(order.amount)) +
+            "&entry.361732128=" + encodeURIComponent(order.custName) +
+            "&entry.2129383946=" + encodeURIComponent(order.address) +
+            "&entry.1992036481=" + encodeURIComponent(order.pincode) +
+            "&entry.1365076437=" + encodeURIComponent("UPI");
+        }
+        var phone = cleanPhone(document.getElementById("inPhone").value);
         return phone
           ? SCREENSHOT_FORM_URL + "?usp=pp_url&entry.2001733403=" + encodeURIComponent(phone)
           : SCREENSHOT_FORM_URL;
@@ -1221,6 +1233,9 @@
       function showSuccess(o) {
         refreshScreenshotLinks();
         document.getElementById("sucName").textContent = o.custName.split(" ")[0];
+        document.getElementById("sucMsg").textContent = o.pay === "UPI"
+          ? "Upload your payment screenshot in the form that just opened and submit it — your order is confirmed after we verify the payment. Expected delivery: 5–7 days."
+          : "Your order is received — we will confirm it on Messenger shortly. Expected delivery: 5–7 days.";
         document.getElementById("sucSummary").innerHTML =
           '<div class="sum-row"><span>Product</span><span>' + o.name + " (" + o.code + ")</span></div>" +
           '<div class="sum-row"><span>Quantity</span><span>' + o.qty + "</span></div>" +
@@ -1238,6 +1253,11 @@
 
       document.getElementById("placeOrderBtn").addEventListener("click", function () {
         if (!order) return;
+        if (order.pay === "UPI") {
+          window.open(screenshotFormUrl(), "_blank");
+          showSuccess(order);
+          return;
+        }
         var btn = this;
         btn.disabled = true;
         btn.textContent = "Placing your order…";
