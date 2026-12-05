@@ -15,7 +15,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
       :root {
         --bg: #ffffff;
@@ -537,9 +536,33 @@
         margin: 0 auto 1rem;
       }
       #qrBox img, #qrBox canvas, #qrBox table { margin: 0 auto; }
+      .pay-qr-line { text-align: center; font-size: 1.2rem; font-weight: 800; color: var(--price); margin: 0 0 .6rem; }
+      .qr-poster { display: block; margin: 0 auto; max-width: 100%; max-height: 420px; width: auto; height: auto; }
       .qr-fallback { color: #14201b; font-size: .95rem; margin: .5rem 0; }
       .upi-line { text-align: center; font-size: .95rem; margin: 0 0 .4rem; }
       .upi-line b { letter-spacing: .01em; }
+      .upi-copy-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .6rem;
+        flex-wrap: wrap;
+        margin: 0 0 .8rem;
+      }
+      .upi-copy-text { font-size: .95rem; }
+      .upi-copy-text b { letter-spacing: .01em; }
+      .upi-copy-btn {
+        background: var(--brand);
+        color: var(--brand-ink);
+        border: none;
+        border-radius: 8px;
+        padding: 0 1.15rem;
+        min-height: 40px;
+        font-size: .95rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .upi-copy-btn:hover { background: var(--brand-dark); }
       .pay-note { text-align: center; font-size: .85rem; color: var(--ink-soft); margin: 0 0 1.1rem; }
       .mandatory-box {
         background: var(--warn-bg);
@@ -1029,7 +1052,12 @@
             <h2 id="payTitle">Payment</h2>
             <div id="payUpi">
               <p class="pay-amount">Amount to pay: <b id="upiAmount"></b></p>
-              <div class="qr-wrap"><div id="qrBox"></div></div>
+              <p class="pay-qr-line">Pay <b id="upiPayTotal"></b></p>
+              <div class="qr-wrap"><img class="qr-poster" src="https://res.cloudinary.com/ztcfjg2h/image/upload/v1796481560/bd-upi-qr.jpg" alt="Bunny Deals UPI QR code — scan with any UPI app to pay" /></div>
+              <div class="upi-copy-row">
+                <span class="upi-copy-text">UPI ID: <b>Q213474665@ybl</b></span>
+                <button class="upi-copy-btn" id="copyUpiBtn" type="button">Copy</button>
+              </div>
               <p class="upi-line">Scan with any UPI app — GPay, PhonePe, Paytm</p>
               <p class="upi-line">UPI ID: <b>Q213474665@ybl</b> (Bunny Deals)</p>
               <div class="mandatory-box" role="alert">
@@ -1945,7 +1973,7 @@
             order = o;
             if (order.pay === "UPI") {
               document.getElementById("upiAmount").textContent = inr(order.amount);
-              drawQR(order.amount);
+              document.getElementById("upiPayTotal").textContent = inr(order.amount);
             } else {
               document.getElementById("codAmount").textContent = inr(order.amount);
             }
@@ -2080,21 +2108,6 @@
         showPayment();
       });
 
-      function drawQR(amount) {
-        var box = document.getElementById("qrBox");
-        box.innerHTML = "";
-        var str = "upi://pay?pa=" + UPI_ID + "&pn=Bunny%20Deals&am=" + amount + "&cu=INR";
-        try {
-          if (window.QRCode) {
-            new QRCode(box, { text: str, width: 208, height: 208, correctLevel: QRCode.CorrectLevel.M });
-            return;
-          }
-          throw new Error("no qr lib");
-        } catch (err) {
-          box.innerHTML = '<p class="qr-fallback">Open any UPI app and pay<br /><b>' + inr(amount) + "</b> to<br /><b>" + UPI_ID + "</b></p>";
-        }
-      }
-
       function screenshotFormUrl() {
         if (order) {
           return SCREENSHOT_FORM_URL + "?usp=pp_url" +
@@ -2127,7 +2140,7 @@
         document.getElementById("payTitle").textContent = isUpi ? "Payment — UPI" : "Payment — Cash on Delivery";
         if (isUpi) {
           document.getElementById("upiAmount").textContent = inr(order.amount);
-          drawQR(order.amount);
+          document.getElementById("upiPayTotal").textContent = inr(order.amount);
         } else {
           document.getElementById("codAmount").textContent = inr(order.amount);
         }
@@ -2234,6 +2247,25 @@
           ta.select();
           document.execCommand("copy");
           mark();
+        }
+      });
+
+      var copyUpiBtn = document.getElementById("copyUpiBtn");
+      var copyUpiTimer = null;
+      copyUpiBtn.addEventListener("click", function () {
+        function markCopied() {
+          copyUpiBtn.textContent = "Copied ✓";
+          if (copyUpiTimer) clearTimeout(copyUpiTimer);
+          copyUpiTimer = setTimeout(function () { copyUpiBtn.textContent = "Copy"; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(UPI_ID).then(markCopied).catch(function () {
+            fallbackCopy(UPI_ID);
+            markCopied();
+          });
+        } else {
+          fallbackCopy(UPI_ID);
+          markCopied();
         }
       });
 
