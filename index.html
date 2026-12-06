@@ -404,6 +404,27 @@
       .size-chip.active { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
       .size-chip.active .sc-price { color: var(--brand-ink); opacity: .85; }
       .size-chip.static { cursor: default; flex-direction: row; align-items: center; background: var(--brand-tint); border-color: var(--line); color: var(--ink); }
+      .variant-block { margin: 1.05rem 0 0; }
+      .variant-label { font-weight: 700; font-size: .92rem; margin: 0 0 .5rem; }
+      .variant-chips { display: flex; gap: .6rem; flex-wrap: wrap; }
+      .variant-chip {
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 8px;
+        padding: .45rem .7rem .45rem .45rem;
+        font-weight: 600;
+        font-size: .92rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        min-height: 3rem;
+        line-height: 1.25;
+      }
+      .variant-chip img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; flex: none; }
+      .variant-chip:hover { border-color: var(--brand); }
+      .variant-chip.active { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
       .detail-desc { color: var(--ink-soft); font-size: .97rem; margin: 1rem 0; }
       .highlights { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: .4rem; }
       .highlights li { display: flex; gap: .55rem; font-size: .94rem; }
@@ -893,7 +914,7 @@
     <main class="wrap" id="view-catalog">
       <div class="hero-line">
         <h1>Today&rsquo;s deals</h1>
-        <p>124 handpicked products · Order in a few taps · COD available</p>
+        <p>126 handpicked products · Order in a few taps · COD available</p>
       </div>
 
       <nav class="chips" id="chips" aria-label="Filter by category">
@@ -943,6 +964,10 @@
           <div class="rate-summary" id="pdRateSummary"></div>
           <div class="detail-price" id="pdPrice"></div>
           <div class="detail-offer" id="pdOffer"></div>
+          <div class="variant-block" id="pdVariantBlock" hidden>
+            <p class="variant-label" id="pdVariantLabel">Colour</p>
+            <div class="variant-chips" id="pdVariantChips"></div>
+          </div>
           <div class="size-block">
             <p class="size-label" id="pdSizeLabel">Size</p>
             <div class="size-chips" id="pdSizeChips"></div>
@@ -1554,7 +1579,23 @@
           highlights: ["6 spacious shelves for footwear", "Fabric cover keeps dust away", "Light plastic-pipe DIY frame", "Holds up to 10 kg load"], sizes: "Free Size" },
         { code: "BD124", name: "4-Way Extension Board with 3 Metre Copper Wire — 2 Switch Socket Board for Home & Office (White)", cat: "home", price: 404, rating: 4.3, ratings: "19 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd124-p1", alt: "White 4-way extension board with coiled copper wire and 2-pin plug", url: "",
           desc: "A heavy-duty extension board with universal sockets, two individual switches and a 3 metre pure copper wire for extra reach. Handy for TVs, chargers and study or office setups where wall points fall short.",
-          highlights: ["Universal sockets for all plugs", "2 individual on/off switches", "3 metre pure copper wire", "2500W heavy-duty build"], sizes: "Free Size" }
+          highlights: ["Universal sockets for all plugs", "2 individual on/off switches", "3 metre pure copper wire", "2500W heavy-duty build"], sizes: "Free Size" },
+        { code: "BD125", name: "Pink Floral Print Flared Kurti Dress — Rayon One-Piece Daily Wear Dress", cat: "fashion", price: 394, rating: 3.9, ratings: "1,998 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p1", alt: "Pink floral print flared rayon kurti dress worn by a woman", url: "",
+          desc: "A pink floral print flared kurti dress in soft, breathable rayon — a comfortable one-piece daily wear dress with a flowy flare, made for all-day comfort at home, office and casual outings.",
+          highlights: ["Soft rayon fabric — light & breathable all day", "Pink floral print with a flared one-piece fit", "Comfortable daily wear kurti dress", "Sizes S to XXXL available", "Also available in Black & White (Cotton)"], sizes: "S, M, L, XL, XXL, XXXL",
+          sizeOptions: [ { size: "S", price: 394, def: true }, { size: "M", price: 377 }, { size: "L", price: 394 }, { size: "XL", price: 394 }, { size: "XXL", price: 394 }, { size: "XXXL", price: 401 } ],
+          variants: [
+            { name: "Pink Floral", thumb: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p1",
+              photos: ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p5"],
+              sizeOptions: [ { size: "S", price: 394, def: true }, { size: "M", price: 377 }, { size: "L", price: 394 }, { size: "XL", price: 394 }, { size: "XXL", price: 394 }, { size: "XXXL", price: 401 } ] },
+            { name: "Black & White (Cotton)", thumb: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-bw-p1",
+              photos: ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-bw-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-bw-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-bw-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-bw-p4"],
+              sizeOptions: [ { size: "S", price: 384, def: true }, { size: "M", price: 368 }, { size: "L", price: 384 }, { size: "XL", price: 384 }, { size: "XXL", price: 384 }, { size: "XXXL", price: 384 } ] }
+          ] },
+        { code: "BD126", name: "Purple Georgette Embroidered Anarkali Kurti with Dupatta — Festive & Party Wear for Women", cat: "fashion", price: 406, rating: 4.0, ratings: "6,220 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p1", alt: "Purple georgette Anarkali kurti with embroidered yoke and dupatta, worn by a model", url: "",
+          desc: "A purple georgette Anarkali kurti with a heavily embroidered yoke, flared calf-length fit, long sleeves and a matching dupatta. Soft, flowy fabric that drapes beautifully — a graceful pick for festivals, parties and daily wear.",
+          highlights: ["Embroidered yoke with gold threadwork", "Flared Anarkali calf-length fit", "Matching dupatta included", "Soft flowy georgette fabric", "Sizes S to XXL available"], sizes: "S, M, L, XL, XXL",
+          sizeOptions: [ { size: "S", price: 406, def: true }, { size: "M", price: 406 }, { size: "L", price: 406 }, { size: "XL", price: 416 }, { size: "XXL", price: 425 } ] }
       ];
 
       var PHOTOS = {
@@ -1681,7 +1722,9 @@
         "BD121": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd121-p2"],
         "BD122": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd122-p2"],
         "BD123": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd123-p2"],
-        "BD124": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd124-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd124-p3"]
+        "BD124": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd124-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd124-p3"],
+        "BD125": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p5"],
+        "BD126": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p5"]
       };
 
       var REVIEW_DATA = {
@@ -1803,7 +1846,9 @@
         "BD121": { rating: 4.2, ratings: 1597, reviews: 519, dist: [852, 368, 186, 70, 121] },
         "BD122": { rating: 4.4, ratings: 5236, reviews: 2097, dist: [3110, 1405, 432, 91, 198] },
         "BD123": { rating: 4.1, ratings: 822, reviews: 333, dist: [411, 193, 105, 32, 81] },
-        "BD124": { rating: 4.3, ratings: 19, reviews: 8, dist: [12, 4, 1, 0, 2] }
+        "BD124": { rating: 4.3, ratings: 19, reviews: 8, dist: [12, 4, 1, 0, 2] },
+        "BD125": { rating: 3.9, ratings: 1998, reviews: 676, dist: [884, 534, 344, 84, 152] },
+        "BD126": { rating: 4.0, ratings: 6220, reviews: 1999, dist: [3074, 1553, 823, 292, 478] }
       };
 
       var REVIEW_LISTS = {
@@ -1814,6 +1859,10 @@
         "BD015": [
           { name: "Verified Buyer", stars: 5, date: "15 May 2026", text: "Bahut achi ayi hai jaisi dikh rahi hai baisi hai ap log le sakte hai" },
           { name: "Jitin Malik", stars: 5, date: "12 May 2026", text: "Bottle bahut acha hai garam pani 24 ghante aaram se rehta hai" }
+        ],
+        "BD126": [
+          { name: "Monika", stars: 5, date: "4 Nov 2025", text: "Bhut Bhut Preeti kurti hai. Ishme mene red color kurti bhi mang va rakhi hai vo bhi bhut pyari kurti hai thank you mishoo" },
+          { name: "Anushka Rangari", stars: 5, date: "30 Oct 2025", text: "Good colour but picture me dikhaya hey woh bhot light purple he real me dark purple he maroon jaise I like it" }
         ]
       };
 
@@ -1931,16 +1980,30 @@
       /* ---------- Product detail ---------- */
       var current = null;
       var selectedSize = null;
+      var selectedVariant = null;
 
       function unitPrice() { return selectedSize ? selectedSize.price : current.price; }
+      function activeSizeOptions(p) {
+        if (selectedVariant && selectedVariant.sizeOptions && selectedVariant.sizeOptions.length) return selectedVariant.sizeOptions;
+        return p.sizeOptions || null;
+      }
+      function activePhotos(p) {
+        if (selectedVariant && selectedVariant.photos && selectedVariant.photos.length) return selectedVariant.photos;
+        return p.photos && p.photos.length ? p.photos : [p.img];
+      }
+      function activeImg() {
+        var ph = activePhotos(current);
+        return ph && ph.length ? ph[0] : current.img;
+      }
 
       function renderSizeChips(p) {
         var label = document.getElementById("pdSizeLabel");
         var box = document.getElementById("pdSizeChips");
         box.innerHTML = "";
-        if (p.sizeOptions && p.sizeOptions.length > 1) {
+        var opts = activeSizeOptions(p);
+        if (opts && opts.length > 1) {
           label.textContent = "Select size";
-          p.sizeOptions.forEach(function (opt) {
+          opts.forEach(function (opt) {
             var b = document.createElement("button");
             b.type = "button";
             b.className = "size-chip" + (selectedSize && selectedSize.size === opt.size ? " active" : "");
@@ -1958,12 +2021,60 @@
         }
       }
 
+      function renderVariantChips(p) {
+        var block = document.getElementById("pdVariantBlock");
+        var box = document.getElementById("pdVariantChips");
+        box.innerHTML = "";
+        if (!p.variants || p.variants.length < 2) { block.hidden = true; return; }
+        block.hidden = false;
+        document.getElementById("pdVariantLabel").textContent = "Colour" + (selectedVariant ? " — " + selectedVariant.name : "");
+        p.variants.forEach(function (v) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "variant-chip" + (selectedVariant && selectedVariant.name === v.name ? " active" : "");
+          b.setAttribute("data-variant", v.name);
+          b.setAttribute("aria-pressed", selectedVariant && selectedVariant.name === v.name ? "true" : "false");
+          b.innerHTML = '<img src="' + v.thumb + '" alt="" loading="lazy" /><span>' + v.name + "</span>";
+          box.appendChild(b);
+        });
+      }
+
+      document.getElementById("pdVariantChips").addEventListener("click", function (e) {
+        var chip = e.target.closest(".variant-chip[data-variant]");
+        if (!chip || !current || !current.variants) return;
+        var name = chip.getAttribute("data-variant");
+        var keepSize = selectedSize ? selectedSize.size : null;
+        for (var i = 0; i < current.variants.length; i++) {
+          if (current.variants[i].name === name) selectedVariant = current.variants[i];
+        }
+        var opts = activeSizeOptions(current);
+        if (opts && opts.length) {
+          selectedSize = null;
+          for (var j = 0; j < opts.length; j++) {
+            if (opts[j].size === keepSize) { selectedSize = opts[j]; break; }
+          }
+          if (!selectedSize) {
+            selectedSize = opts[0];
+            for (var k = 0; k < opts.length; k++) {
+              if (opts[k].def) { selectedSize = opts[k]; break; }
+            }
+          }
+        }
+        buildGallery(current);
+        renderVariantChips(current);
+        renderSizeChips(current);
+        document.getElementById("pdPrice").textContent = inr(unitPrice());
+        document.getElementById("pdBarPrice").textContent = inr(unitPrice());
+      });
+
       document.getElementById("pdSizeChips").addEventListener("click", function (e) {
         var chip = e.target.closest(".size-chip[data-size]");
-        if (!chip || !current || !current.sizeOptions) return;
+        if (!chip || !current) return;
+        var opts = activeSizeOptions(current);
+        if (!opts) return;
         var name = chip.getAttribute("data-size");
-        for (var i = 0; i < current.sizeOptions.length; i++) {
-          if (current.sizeOptions[i].size === name) selectedSize = current.sizeOptions[i];
+        for (var i = 0; i < opts.length; i++) {
+          if (opts[i].size === name) selectedSize = opts[i];
         }
         renderSizeChips(current);
         document.getElementById("pdPrice").textContent = inr(unitPrice());
@@ -1974,14 +2085,18 @@
         var p = byCode(code);
         if (!p) return;
         current = p;
+        selectedVariant = null;
+        if (p.variants && p.variants.length) selectedVariant = p.variants[0];
         selectedSize = null;
-        if (p.sizeOptions && p.sizeOptions.length) {
-          selectedSize = p.sizeOptions[0];
-          for (var di = 0; di < p.sizeOptions.length; di++) {
-            if (p.sizeOptions[di].def) { selectedSize = p.sizeOptions[di]; break; }
+        var initOpts = activeSizeOptions(p);
+        if (initOpts && initOpts.length) {
+          selectedSize = initOpts[0];
+          for (var di = 0; di < initOpts.length; di++) {
+            if (initOpts[di].def) { selectedSize = initOpts[di]; break; }
           }
         }
         buildGallery(p);
+        renderVariantChips(p);
         buildReviews(p);
         buildRelated(p);
         setHash(p.code);
@@ -2114,7 +2229,7 @@
       });
 
       function updateSummary() {
-        document.getElementById("sumImg").src = current.img;
+        document.getElementById("sumImg").src = activeImg();
         document.getElementById("sumImg").alt = current.alt;
         document.getElementById("sumName").textContent = current.name;
         document.getElementById("sumCode").textContent = current.code;
@@ -2206,7 +2321,7 @@
         if (!ok) return null;
         return {
           code: current.code,
-          name: current.name + (selectedSize ? " (Size: " + selectedSize.size + ")" : "") + (appliedCoupon ? " (Coupon: " + appliedCoupon.code + ")" : ""),
+          name: current.name + (selectedSize ? " (Size: " + selectedSize.size + ")" : "") + (selectedVariant && current.variants && selectedVariant !== current.variants[0] ? " (Colour: " + selectedVariant.name + ")" : "") + (appliedCoupon ? " (Coupon: " + appliedCoupon.code + ")" : ""),
           size: selectedSize ? selectedSize.size : null,
           qty: qty(),
           amount: total(),
@@ -2456,8 +2571,11 @@
       var galTrack = document.getElementById("galTrack");
 
       function buildGallery(p) {
-        galPhotos = p.photos && p.photos.length ? p.photos : [p.img];
+        galPhotos = activePhotos(p);
         galIndex = 0;
+        var galMulti = galPhotos.length > 1;
+        document.getElementById("galPrev").style.display = galMulti ? "" : "none";
+        document.getElementById("galNext").style.display = galMulti ? "" : "none";
         galTrack.innerHTML = galPhotos.map(function (src, i) {
           return '<div class="gal-slide" data-i="' + i + '"><button class="gal-open" type="button" aria-label="Enlarge photo ' + (i + 1) + '"><img src="' + src + '" alt="' + p.alt + '"' + (i > 0 ? ' loading="lazy"' : "") + " /></button></div>";
         }).join("");
@@ -2505,6 +2623,9 @@
       function openLightbox(i) {
         if (!galPhotos.length) return;
         lbIndex = i;
+        var lbMulti = galPhotos.length > 1;
+        document.getElementById("lbPrev").style.display = lbMulti ? "" : "none";
+        document.getElementById("lbNext").style.display = lbMulti ? "" : "none";
         updateLb();
         lightbox.hidden = false;
         document.body.style.overflow = "hidden";
