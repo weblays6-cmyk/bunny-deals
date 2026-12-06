@@ -225,9 +225,6 @@
       .price-row { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-top: .1rem; }
       .price { font-size: 1.45rem; font-weight: 800; color: var(--price); letter-spacing: -.01em; }
       .offer-note { font-size: .8rem; color: var(--brand); font-weight: 700; }
-      .mrp { color: var(--ink-soft); text-decoration: line-through; font-weight: 600; font-size: .95rem; }
-      .off-badge { background: var(--brand); color: #fff; font-size: .78rem; font-weight: 800; padding: .14rem .5rem; border-radius: 5px; letter-spacing: .02em; }
-      .deal-tag { position: absolute; left: .55rem; bottom: .55rem; background: var(--badge); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .04em; padding: .22rem .55rem; border-radius: 5px; text-transform: uppercase; }
       .cod { font-size: .82rem; color: var(--ink-soft); }
       .cod b { color: var(--brand); font-weight: 700; }
       .order {
@@ -383,11 +380,6 @@
       .rate-summary b { color: var(--ink); }
       .detail-price { font-size: 2rem; font-weight: 800; color: var(--price); letter-spacing: -.01em; }
       .detail-offer { color: var(--brand); font-weight: 700; font-size: .92rem; margin-top: .15rem; }
-      .detail-offer-line { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: .35rem; }
-      .detail-offer-line[hidden] { display: none; }
-      .detail-offer-line .mrp { font-size: 1.15rem; }
-      .detail-offer-line .off-badge { font-size: .85rem; padding: .2rem .6rem; }
-      .deal-chip { background: var(--badge); color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .04em; padding: .18rem .55rem; border-radius: 5px; text-transform: uppercase; }
       .size-block { margin: 1.05rem 0 0; }
       .size-label { font-weight: 700; font-size: .92rem; margin: 0 0 .5rem; }
       .size-chips { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -922,7 +914,7 @@
     <main class="wrap" id="view-catalog">
       <div class="hero-line">
         <h1>Today&rsquo;s deals</h1>
-        <p>127 handpicked products · Order in a few taps · COD available</p>
+        <p>128 handpicked products · Order in a few taps · COD available</p>
       </div>
 
       <nav class="chips" id="chips" aria-label="Filter by category">
@@ -971,7 +963,6 @@
           <div class="rate-row" id="pdRateRow"></div>
           <div class="rate-summary" id="pdRateSummary"></div>
           <div class="detail-price" id="pdPrice"></div>
-          <div class="detail-offer-line" id="pdOfferLine" hidden></div>
           <div class="detail-offer" id="pdOffer"></div>
           <div class="variant-block" id="pdVariantBlock" hidden>
             <p class="variant-label" id="pdVariantLabel">Colour</p>
@@ -1198,7 +1189,7 @@
 
     <script>
       var PRODUCTS = [
-        { code: "BD002", name: "Wooden 3-Tier Kitchen Organizer Rack for Counter Top", cat: "kitchen", price: 338, rating: 4.1, ratings: "12,584 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd002-p1", alt: "Wooden 3-tier kitchen organizer rack holding spice jars and utensils on a kitchen counter", tag: "Best Seller", offer: "Bundle deal — buy 2+ different items, get extra ₹40 OFF", url: "https://www.facebook.com/marketplace/item/1711669143659186",
+        { code: "BD002", name: "Wooden 3-Tier Kitchen Organizer Rack for Counter Top", cat: "kitchen", price: 388, rating: 4.1, ratings: "12,584 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd002-p1", alt: "Wooden 3-tier kitchen organizer rack holding spice jars and utensils on a kitchen counter", tag: "Best Seller", offer: "Buy 2 at ₹368 each", url: "https://www.facebook.com/marketplace/item/1711669143659186",
           desc: "A sturdy wooden rack with three tiers for your counter top — keeps spice jars, oil bottles, cups and daily kitchen items neatly in one place instead of scattered across the counter.",
           highlights: ["3-tier wooden storage rack", "For spice jars, bottles & daily kitchen essentials", "Sits neatly on the counter top"], sizes: "Free Size" },
         { code: "BD007", name: "4-in-1 Spice Storage Container Box with Spoons — 1800ml, Pack of 2 (Blue)", cat: "kitchen", price: 278, rating: 4.4, ratings: "2,822 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd007-p1", alt: "Blue 4-in-1 spice storage container box with spoons", tag: "Top Rated", url: "https://www.facebook.com/marketplace/item/1659316025089080",
@@ -1589,7 +1580,7 @@
         { code: "BD124", name: "4-Way Extension Board with 3 Metre Copper Wire — 2 Switch Socket Board for Home & Office (White)", cat: "home", price: 404, rating: 4.3, ratings: "19 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd124-p1", alt: "White 4-way extension board with coiled copper wire and 2-pin plug", url: "",
           desc: "A heavy-duty extension board with universal sockets, two individual switches and a 3 metre pure copper wire for extra reach. Handy for TVs, chargers and study or office setups where wall points fall short.",
           highlights: ["Universal sockets for all plugs", "2 individual on/off switches", "3 metre pure copper wire", "2500W heavy-duty build"], sizes: "Free Size" },
-        { code: "BD125", name: "Pink Floral Print Flared Kurti Dress — Rayon One-Piece Daily Wear Dress", cat: "fashion", price: 394, rating: 3.9, ratings: "1,998 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p1", alt: "Pink floral print flared rayon kurti dress worn by a woman", url: "https://www.facebook.com/marketplace/item/1460596892895206",
+        { code: "BD125", name: "Pink Floral Print Flared Kurti Dress — Rayon One-Piece Daily Wear Dress", cat: "fashion", price: 394, rating: 3.9, ratings: "1,998 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p1", alt: "Pink floral print flared rayon kurti dress worn by a woman", url: "",
           desc: "A pink floral print flared kurti dress in soft, breathable rayon — a comfortable one-piece daily wear dress with a flowy flare, made for all-day comfort at home, office and casual outings.",
           highlights: ["Soft rayon fabric — light & breathable all day", "Pink floral print with a flared one-piece fit", "Comfortable daily wear kurti dress", "Sizes S to XXXL available", "Also available in Black & White (Cotton)"], sizes: "S, M, L, XL, XXL, XXXL",
           sizeOptions: [ { size: "S", price: 394, def: true }, { size: "M", price: 377 }, { size: "L", price: 394 }, { size: "XL", price: 394 }, { size: "XXL", price: 394 }, { size: "XXXL", price: 401 } ],
@@ -1601,13 +1592,16 @@
               photos: ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-bw-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-bw-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-bw-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-bw-p4"],
               sizeOptions: [ { size: "S", price: 384, def: true }, { size: "M", price: 368 }, { size: "L", price: 384 }, { size: "XL", price: 384 }, { size: "XXL", price: 384 }, { size: "XXXL", price: 384 } ] }
           ] },
-        { code: "BD126", name: "Purple Georgette Embroidered Anarkali Kurti with Dupatta — Festive & Party Wear for Women", cat: "fashion", price: 406, rating: 4.0, ratings: "6,220 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p1", alt: "Purple georgette Anarkali kurti with embroidered yoke and dupatta, worn by a model", url: "https://www.facebook.com/marketplace/item/3353030088221985",
+        { code: "BD126", name: "Purple Georgette Embroidered Anarkali Kurti with Dupatta — Festive & Party Wear for Women", cat: "fashion", price: 406, rating: 4.0, ratings: "6,220 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p1", alt: "Purple georgette Anarkali kurti with embroidered yoke and dupatta, worn by a model", url: "",
           desc: "A purple georgette Anarkali kurti with a heavily embroidered yoke, flared calf-length fit, long sleeves and a matching dupatta. Soft, flowy fabric that drapes beautifully — a graceful pick for festivals, parties and daily wear.",
           highlights: ["Embroidered yoke with gold threadwork", "Flared Anarkali calf-length fit", "Matching dupatta included", "Soft flowy georgette fabric", "Sizes S to XXL available"], sizes: "S, M, L, XL, XXL",
           sizeOptions: [ { size: "S", price: 406, def: true }, { size: "M", price: 406 }, { size: "L", price: 406 }, { size: "XL", price: 416 }, { size: "XXL", price: 425 } ] },
         { code: "BD127", name: "Bundle: Black Sambalpuri Cotton Saree + Oxidised Silver Jhumka Earrings Combo (6 Pairs)", cat: "fashion", price: 740, rating: null, ratings: "", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p1", alt: "Black Sambalpuri cotton saree with red Pasapalli print paired with oxidised silver jhumka earrings", tag: "Bundle", bundle: true, offer: "Bundle deal — save ₹40 (₹780 when bought separately)", url: "",
           desc: "A festive bundle pairing two customer favourites: the Black Sambalpuri Cotton Saree with Red Pasapalli Traditional Print, and a combo of 6 pairs of oxidised silver jhumka earrings. Bought separately the two cost ₹780 — together in this bundle they are yours for ₹740.",
-          highlights: ["Black Sambalpuri cotton saree with red Pasapalli traditional print — ₹509 on its own", "Oxidised silver jhumka earrings combo, 6 pairs — ₹271 on its own", "Bundle price ₹740 — save ₹40 vs ₹780 bought separately", "Saree rated 4.1★ (2,186 ratings) · Jhumkas rated 4.2★ (706 ratings)"], sizes: "Saree — Free Size; Jhumka Earrings — Free Size" }
+          highlights: ["Black Sambalpuri cotton saree with red Pasapalli traditional print — ₹509 on its own", "Oxidised silver jhumka earrings combo, 6 pairs — ₹271 on its own", "Bundle price ₹740 — save ₹40 vs ₹780 bought separately", "Saree rated 4.1★ (2,186 ratings) · Jhumkas rated 4.2★ (706 ratings)"], sizes: "Saree — Free Size; Jhumka Earrings — Free Size" },
+        { code: "BD128", name: "Merry Christmas Ceramic Coffee Mug — Santa & Elf Holiday Mug, 325 ml", cat: "festive", price: 248, rating: 4.6, ratings: "117 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd128-p1", alt: "White ceramic Christmas coffee mug with Santa, elf, holly and candy cane print", tag: "New arrival", showSizes: true, url: "https://www.facebook.com/marketplace/item/2099575784028446",
+          desc: "Premium ceramic mug (325 ml) with cute Santa, elf, holly & candy cane print. Perfect for morning tea/coffee and a lovely Christmas gift for friends & family. COD & UPI available, delivery all over India.",
+          highlights: ["Premium ceramic mug — 325 ml capacity", "Cute Santa, elf, holly & candy cane print", "Perfect for morning tea & coffee", "A lovely Christmas gift for friends & family"], sizes: "Free Size (325 ml, 1 piece)" }
       ];
 
       var PHOTOS = {
@@ -1737,7 +1731,8 @@
         "BD124": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd124-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd124-p3"],
         "BD125": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd125-p5"],
         "BD126": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd126-p5"],
-        "BD127": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p5", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p6"]
+        "BD127": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p5", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd127-p6"],
+        "BD128": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd128-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd128-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd128-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd128-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd128-p5"]
       };
 
       var REVIEW_DATA = {
@@ -1862,7 +1857,8 @@
         "BD124": { rating: 4.3, ratings: 19, reviews: 8, dist: [12, 4, 1, 0, 2] },
         "BD125": { rating: 3.9, ratings: 1998, reviews: 676, dist: [884, 534, 344, 84, 152] },
         "BD126": { rating: 4.0, ratings: 6220, reviews: 1999, dist: [3074, 1553, 823, 292, 478] },
-        "BD127": { rating: 4.1, ratings: 2892, reviews: 893 }
+        "BD127": { rating: 4.1, ratings: 2892, reviews: 893 },
+        "BD128": { rating: 4.6, ratings: 117, reviews: 49 }
       };
 
       var REVIEW_LISTS = {
@@ -1885,6 +1881,13 @@
           { name: "Rock King", stars: 5, date: "22 Oct 2026", text: "Ok" },
           { name: "Muskan", stars: 5, date: "10 Sep 2026", text: "It is very good, it has come exactly as shown and it was delivered fast, you guys can also take it," },
           { name: "Pranjal Iswalkar", stars: 5, date: "12 Sep 2026", text: "Khup mast aahet Ek suddha damage nahi faulty nahi Ghevu shakta Thank u" }
+        ],
+        "BD128": [
+          { name: "Aswathy", stars: 5, date: "27 Dec 2025", text: "Very good quality product." },
+          { name: "Jamuna Janu", stars: 5, date: "25 Dec 2025", text: "Thank you very much" },
+          { name: "Jyoti Katoch", stars: 5, date: "14 Dec 2025", text: "Amazing" },
+          { name: "Verified Buyer", stars: 5, date: "11 Dec 2025", text: "Very good product" },
+          { name: "Verified Buyer", stars: 5, date: "15 Dec 2025", text: "" }
         ]
       };
 
@@ -1919,25 +1922,6 @@
           : '<div class="rating"><span>New arrival</span></div>';
       }
 
-      /* ---------- Offer presentation (high-rated products only; display only, selling price unchanged) ---------- */
-      function ratingsCount(p) {
-        if (typeof p.ratingCount === "number") return p.ratingCount;
-        if (!p.ratings) return 0;
-        var m = String(p.ratings).replace(/,/g, "").match(/\d+/);
-        return m ? parseInt(m[0], 10) : 0;
-      }
-      function offerInfo(p, price) {
-        if (!p || !p.rating || p.rating < 4.0 || ratingsCount(p) < 1000) return null;
-        var pr = typeof price === "number" ? price : p.price;
-        var mrp = pr + Math.max(100, Math.round(pr * 0.25));
-        return { mrp: mrp, off: Math.round((mrp - pr) / mrp * 100) };
-      }
-      function offerSpans(p, price) {
-        var oi = offerInfo(p, price);
-        if (!oi) return "";
-        return '<span class="mrp">' + inr(oi.mrp) + '</span><span class="off-badge">' + oi.off + "% OFF</span>";
-      }
-
       /* ---------- Views ---------- */
       var VIEWS = ["view-catalog", "view-product", "view-checkout", "view-success"];
       function showView(id) {
@@ -1959,14 +1943,12 @@
           card.innerHTML =
             '<div class="photo" data-open="' + p.code + '"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" />' +
             (p.tag ? '<span class="tag' + (p.bundle ? " bundle" : "") + '">' + p.tag + "</span>" : "") +
-            (offerInfo(p) ? '<span class="deal-tag">Deal</span>' : "") +
             '<button class="share-btn" type="button" data-share="' + p.code + '" aria-label="Share this product">' + SHARE_SVG + "</button>" +
             "</div>" +
             '<div class="card-body">' +
               '<h2 data-open="' + p.code + '">' + p.name + "</h2>" +
               ratingHtml(p) +
               '<div class="price-row"><span class="price">' + inr(p.price) + "</span>" +
-              offerSpans(p) +
               (p.offer ? '<span class="offer-note">' + p.offer + "</span>" : "") + "</div>" +
               '<div class="cod"><b>COD available</b> · Pay at your doorstep</div>' +
               '<button class="order" type="button" data-open="' + p.code + '">Order Now</button>' +
@@ -2026,20 +2008,6 @@
       var selectedVariant = null;
 
       function unitPrice() { return selectedSize ? selectedSize.price : current.price; }
-      function syncPdPrice() {
-        var pr = unitPrice();
-        document.getElementById("pdPrice").textContent = inr(pr);
-        document.getElementById("pdBarPrice").textContent = inr(pr);
-        var line = document.getElementById("pdOfferLine");
-        var oi = current ? offerInfo(current, pr) : null;
-        if (oi) {
-          line.innerHTML = '<span class="mrp">' + inr(oi.mrp) + '</span><span class="off-badge">' + oi.off + '% OFF</span><span class="deal-chip">Deal</span>';
-          line.hidden = false;
-        } else {
-          line.innerHTML = "";
-          line.hidden = true;
-        }
-      }
       function activeSizeOptions(p) {
         if (selectedVariant && selectedVariant.sizeOptions && selectedVariant.sizeOptions.length) return selectedVariant.sizeOptions;
         return p.sizeOptions || null;
@@ -2120,7 +2088,8 @@
         buildGallery(current);
         renderVariantChips(current);
         renderSizeChips(current);
-        syncPdPrice();
+        document.getElementById("pdPrice").textContent = inr(unitPrice());
+        document.getElementById("pdBarPrice").textContent = inr(unitPrice());
       });
 
       document.getElementById("pdSizeChips").addEventListener("click", function (e) {
@@ -2133,7 +2102,8 @@
           if (opts[i].size === name) selectedSize = opts[i];
         }
         renderSizeChips(current);
-        syncPdPrice();
+        document.getElementById("pdPrice").textContent = inr(unitPrice());
+        document.getElementById("pdBarPrice").textContent = inr(unitPrice());
       });
 
       function openProduct(code) {
@@ -2175,7 +2145,8 @@
           rateRow.innerHTML = '<span class="rate-count">New arrival — be the first to order</span>';
           rateSummary.hidden = true;
         }
-        syncPdPrice();
+        document.getElementById("pdPrice").textContent = inr(unitPrice());
+        document.getElementById("pdBarPrice").textContent = inr(unitPrice());
         renderSizeChips(p);
         var offer = document.getElementById("pdOffer");
         offer.textContent = p.offer ? p.offer + " · Free delivery" : "Free delivery";
@@ -2184,7 +2155,7 @@
           return '<li><span class="tick" aria-hidden="true">✓</span><span>' + h + "</span></li>";
         }).join("");
         var sizesRow = document.getElementById("pdSizesRow");
-        if (p.bundle) {
+        if (p.bundle || p.showSizes) {
           sizesRow.hidden = false;
           document.getElementById("pdSizes").textContent = p.sizes || "";
         } else {
@@ -2744,7 +2715,7 @@
             '<p class="rev-text">' + rv.text + "</p></article>";
         }).join("");
         listBox.hidden = list.length === 0;
-        if (list.length > 5 || p.code === "BD015") {
+        if (list.length > 5 || p.code === "BD015" || p.code === "BD128") {
           moreBtn.hidden = false;
           moreBtn.textContent = "View all reviews";
           moreBtn.setAttribute("data-expanded", "false");
