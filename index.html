@@ -225,6 +225,9 @@
       .price-row { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-top: .1rem; }
       .price { font-size: 1.45rem; font-weight: 800; color: var(--price); letter-spacing: -.01em; }
       .offer-note { font-size: .8rem; color: var(--brand); font-weight: 700; }
+      .mrp { color: var(--ink-soft); text-decoration: line-through; font-weight: 600; font-size: .95rem; }
+      .off-badge { background: var(--brand); color: #fff; font-size: .78rem; font-weight: 800; padding: .14rem .5rem; border-radius: 5px; letter-spacing: .02em; }
+      .deal-tag { position: absolute; left: .55rem; bottom: .55rem; background: var(--badge); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .04em; padding: .22rem .55rem; border-radius: 5px; text-transform: uppercase; }
       .cod { font-size: .82rem; color: var(--ink-soft); }
       .cod b { color: var(--brand); font-weight: 700; }
       .order {
@@ -380,6 +383,11 @@
       .rate-summary b { color: var(--ink); }
       .detail-price { font-size: 2rem; font-weight: 800; color: var(--price); letter-spacing: -.01em; }
       .detail-offer { color: var(--brand); font-weight: 700; font-size: .92rem; margin-top: .15rem; }
+      .detail-offer-line { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: .35rem; }
+      .detail-offer-line[hidden] { display: none; }
+      .detail-offer-line .mrp { font-size: 1.15rem; }
+      .detail-offer-line .off-badge { font-size: .85rem; padding: .2rem .6rem; }
+      .deal-chip { background: var(--badge); color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .04em; padding: .18rem .55rem; border-radius: 5px; text-transform: uppercase; }
       .size-block { margin: 1.05rem 0 0; }
       .size-label { font-weight: 700; font-size: .92rem; margin: 0 0 .5rem; }
       .size-chips { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -963,6 +971,7 @@
           <div class="rate-row" id="pdRateRow"></div>
           <div class="rate-summary" id="pdRateSummary"></div>
           <div class="detail-price" id="pdPrice"></div>
+          <div class="detail-offer-line" id="pdOfferLine" hidden></div>
           <div class="detail-offer" id="pdOffer"></div>
           <div class="variant-block" id="pdVariantBlock" hidden>
             <p class="variant-label" id="pdVariantLabel">Colour</p>
@@ -1910,6 +1919,25 @@
           : '<div class="rating"><span>New arrival</span></div>';
       }
 
+      /* ---------- Offer presentation (high-rated products only; display only, selling price unchanged) ---------- */
+      function ratingsCount(p) {
+        if (typeof p.ratingCount === "number") return p.ratingCount;
+        if (!p.ratings) return 0;
+        var m = String(p.ratings).replace(/,/g, "").match(/\d+/);
+        return m ? parseInt(m[0], 10) : 0;
+      }
+      function offerInfo(p, price) {
+        if (!p || !p.rating || p.rating < 4.0 || ratingsCount(p) < 1000) return null;
+        var pr = typeof price === "number" ? price : p.price;
+        var mrp = pr + Math.max(100, Math.round(pr * 0.25));
+        return { mrp: mrp, off: Math.round((mrp - pr) / mrp * 100) };
+      }
+      function offerSpans(p, price) {
+        var oi = offerInfo(p, price);
+        if (!oi) return "";
+        return '<span class="mrp">' + inr(oi.mrp) + '</span><span class="off-badge">' + oi.off + "% OFF</span>";
+      }
+
       /* ---------- Views ---------- */
       var VIEWS = ["view-catalog", "view-product", "view-checkout", "view-success"];
       function showView(id) {
@@ -1931,12 +1959,14 @@
           card.innerHTML =
             '<div class="photo" data-open="' + p.code + '"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" />' +
             (p.tag ? '<span class="tag' + (p.bundle ? " bundle" : "") + '">' + p.tag + "</span>" : "") +
+            (offerInfo(p) ? '<span class="deal-tag">Deal</span>' : "") +
             '<button class="share-btn" type="button" data-share="' + p.code + '" aria-label="Share this product">' + SHARE_SVG + "</button>" +
             "</div>" +
             '<div class="card-body">' +
               '<h2 data-open="' + p.code + '">' + p.name + "</h2>" +
               ratingHtml(p) +
               '<div class="price-row"><span class="price">' + inr(p.price) + "</span>" +
+              offerSpans(p) +
               (p.offer ? '<span class="offer-note">' + p.offer + "</span>" : "") + "</div>" +
               '<div class="cod"><b>COD available</b> · Pay at your doorstep</div>' +
               '<button class="order" type="button" data-open="' + p.code + '">Order Now</button>' +
@@ -1996,6 +2026,20 @@
       var selectedVariant = null;
 
       function unitPrice() { return selectedSize ? selectedSize.price : current.price; }
+      function syncPdPrice() {
+        var pr = unitPrice();
+        document.getElementById("pdPrice").textContent = inr(pr);
+        document.getElementById("pdBarPrice").textContent = inr(pr);
+        var line = document.getElementById("pdOfferLine");
+        var oi = current ? offerInfo(current, pr) : null;
+        if (oi) {
+          line.innerHTML = '<span class="mrp">' + inr(oi.mrp) + '</span><span class="off-badge">' + oi.off + '% OFF</span><span class="deal-chip">Deal</span>';
+          line.hidden = false;
+        } else {
+          line.innerHTML = "";
+          line.hidden = true;
+        }
+      }
       function activeSizeOptions(p) {
         if (selectedVariant && selectedVariant.sizeOptions && selectedVariant.sizeOptions.length) return selectedVariant.sizeOptions;
         return p.sizeOptions || null;
@@ -2076,8 +2120,7 @@
         buildGallery(current);
         renderVariantChips(current);
         renderSizeChips(current);
-        document.getElementById("pdPrice").textContent = inr(unitPrice());
-        document.getElementById("pdBarPrice").textContent = inr(unitPrice());
+        syncPdPrice();
       });
 
       document.getElementById("pdSizeChips").addEventListener("click", function (e) {
@@ -2090,8 +2133,7 @@
           if (opts[i].size === name) selectedSize = opts[i];
         }
         renderSizeChips(current);
-        document.getElementById("pdPrice").textContent = inr(unitPrice());
-        document.getElementById("pdBarPrice").textContent = inr(unitPrice());
+        syncPdPrice();
       });
 
       function openProduct(code) {
@@ -2133,8 +2175,7 @@
           rateRow.innerHTML = '<span class="rate-count">New arrival — be the first to order</span>';
           rateSummary.hidden = true;
         }
-        document.getElementById("pdPrice").textContent = inr(unitPrice());
-        document.getElementById("pdBarPrice").textContent = inr(unitPrice());
+        syncPdPrice();
         renderSizeChips(p);
         var offer = document.getElementById("pdOffer");
         offer.textContent = p.offer ? p.offer + " · Free delivery" : "Free delivery";
