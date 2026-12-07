@@ -409,6 +409,9 @@
       .size-chip.active { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
       .size-chip.active .sc-price { color: var(--brand-ink); opacity: .85; }
       .size-chip.static { cursor: default; flex-direction: row; align-items: center; background: var(--brand-tint); border-color: var(--line); color: var(--ink); }
+      .size-chip.oos { opacity: .45; cursor: not-allowed; }
+      .size-chip.oos:hover { border-color: var(--line); }
+      .size-chip.oos .sc-size { text-decoration: line-through; }
       .variant-block { margin: 1.05rem 0 0; }
       .variant-label { font-weight: 700; font-size: .92rem; margin: 0 0 .5rem; }
       .variant-chips { display: flex; gap: .6rem; flex-wrap: wrap; }
@@ -919,7 +922,7 @@
     <main class="wrap" id="view-catalog">
       <div class="hero-line">
         <h1>Today&rsquo;s deals</h1>
-        <p>143 handpicked products · Order in a few taps · COD available</p>
+        <p>144 handpicked products · Order in a few taps · COD available</p>
       </div>
 
       <nav class="chips" id="chips" aria-label="Filter by category">
@@ -1710,7 +1713,11 @@
           highlights: ["Rich gold zari border with floral woven motifs", "Soft Banarasi silk — lightweight and elegant", "Perfect for parties, weddings & festive occasions", "Running blouse piece included", "Free Size — saree length 5.5 m, blouse length 0.8 m", "COD & UPI available · Delivery all over India"], sizes: "Free Size (Saree Length 5.5 m, Blouse Length 0.8 m)" },
         { code: "BD143", name: "Oxidised Silver Jhumka Earrings Combo — Pack of 4 Afghan Style Jhumkas for Women & Girls", cat: "fashion", price: 243, mrp: 499, rating: 4.2, ratings: "2,931 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/v1796635941/q3gjgnugtq9cljldrnvg.webp", alt: "Oxidised silver jhumka earrings combo — pack of 4 Afghan style jhumkas for women and girls", tag: "New arrival", showSizes: true, url: "",
           desc: "Beautiful oxidised silver jhumka earrings combo — pack of 4 different Afghan-style jhumka designs in one set. Lightweight alloy with oxidised silver finish. Perfect for daily wear, festivals, weddings and parties. Matches sarees, kurtis, lehengas and Indo-western outfits. COD & UPI available, delivery all over India.",
-          highlights: ["Pack of 4 different Afghan-style jhumka designs in one set", "Lightweight alloy with oxidised silver finish", "Perfect for daily wear, festivals, weddings & parties", "Matches sarees, kurtis, lehengas & Indo-western outfits", "Free Size", "COD & UPI available · Delivery all over India"], sizes: "Free Size" }
+          highlights: ["Pack of 4 different Afghan-style jhumka designs in one set", "Lightweight alloy with oxidised silver finish", "Perfect for daily wear, festivals, weddings & parties", "Matches sarees, kurtis, lehengas & Indo-western outfits", "Free Size", "COD & UPI available · Delivery all over India"], sizes: "Free Size" },
+        { code: "BD144", name: "Pink Floral Cotton Short Kurti Set with White Palazzo — V-Neck, Bell Sleeves & Lace Border", cat: "fashion", price: 390, mrp: 999, rating: 4.1, ratings: "55 ratings", img: "https://res.cloudinary.com/ztcfjg2h/image/upload/v1796639903/bd144-p1.webp", alt: "Pink floral cotton short kurti with white palazzo — V-neck, bell sleeves and lace border", tag: "New arrival", showSizes: true, url: "",
+          desc: "Pretty pink floral cotton short kurti set with a matching white palazzo — V-neck, flared bell sleeves and a delicate lace border for an elegant finish. Soft, breathable cotton that stays comfortable all day. Perfect for daily wear, office, outings and festive occasions. COD & UPI available, delivery all over India.",
+          highlights: ["Soft, breathable cotton kurti with pink floral print", "V-neck with bell sleeves and delicate lace border", "Matching white palazzo included — complete ready-to-wear set", "Perfect for daily wear, office, outings & festive occasions", "Sizes XXS, S, M, L @ ₹390 · XL @ ₹420 · XXL out of stock", "COD & UPI available · Delivery all over India"], sizes: "XXS, S, M, L @ ₹390 · XL @ ₹420 · XXL out of stock",
+          sizeOptions: [ { size: "XXS", price: 390 }, { size: "S", price: 390, def: true }, { size: "M", price: 390 }, { size: "L", price: 390 }, { size: "XL", price: 420 }, { size: "XXL", price: 420, oos: true } ] }
       ];
 
       var PHOTOS = {
@@ -1856,7 +1863,8 @@
         "BD140": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd140-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd140-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd140-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd140-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd140-p5"],
         "BD141": ["https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd141-p1", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd141-p2", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd141-p3", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd141-p4", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd141-p5", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd141-p6", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd141-p7", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd141-p8", "https://res.cloudinary.com/ztcfjg2h/image/upload/f_auto,q_auto/bd141-p9"],
         "BD142": ["https://res.cloudinary.com/ztcfjg2h/image/upload/v1796633037/bd142-p1.webp", "https://res.cloudinary.com/ztcfjg2h/image/upload/v1796633038/bd142-p2.webp", "https://res.cloudinary.com/ztcfjg2h/image/upload/v1796633039/bd142-p3.webp", "https://res.cloudinary.com/ztcfjg2h/image/upload/v1796633040/bd142-p4.webp", "https://res.cloudinary.com/ztcfjg2h/image/upload/v1796633042/bd142-p5.webp"],
-        "BD143": ["https://res.cloudinary.com/ztcfjg2h/image/upload/v1796635941/q3gjgnugtq9cljldrnvg.webp", "https://res.cloudinary.com/ztcfjg2h/image/upload/v1796635942/qmnkv2f5dtt0mbuzwaty.webp"]
+        "BD143": ["https://res.cloudinary.com/ztcfjg2h/image/upload/v1796635941/q3gjgnugtq9cljldrnvg.webp", "https://res.cloudinary.com/ztcfjg2h/image/upload/v1796635942/qmnkv2f5dtt0mbuzwaty.webp"],
+        "BD144": ["https://res.cloudinary.com/ztcfjg2h/image/upload/v1796639903/bd144-p1.webp", "https://res.cloudinary.com/ztcfjg2h/image/upload/v1796639904/bd144-p2.webp"]
       };
 
       var REVIEW_DATA = {
@@ -1997,7 +2005,8 @@
         "BD140": { rating: 4.4, ratings: 6906, reviews: 2137 },
         "BD141": { rating: 4.2, ratings: 124913 },
         "BD142": { rating: 4.0, ratings: 5030, reviews: 1444 },
-        "BD143": { rating: 4.2, ratings: 2931, reviews: 1084 }
+        "BD143": { rating: 4.2, ratings: 2931, reviews: 1084 },
+        "BD144": { rating: 4.1, ratings: 55, reviews: 17 }
       };
 
       var REVIEW_LISTS = {
@@ -2139,6 +2148,13 @@
           { name: "Supriya Tiwari", stars: 5, date: "26 May 2026", text: "These are beautiful jhumkas." },
           { name: "Chavi Marothiya", stars: 5, date: "19 Feb 2026", text: "Ye earrings bohot hi zada sundar he... bohot achi quality ke he, bohot sundar he, har ek ladki ko lena chahiye" },
           { name: "Suman Koshle", stars: 5, date: "13 May 2026", text: "Product bahot sundar h, mujhe bahot pasand aya" }
+        ],
+        "BD144": [
+          { name: "Rani Yadav", stars: 5, date: "28 Oct 2026", text: "Etna bdaa size b Etna mota v koe hota Hai Kya paisa deke phaltu chije thodi Rakh lege jaisa aap doge mtlab etni slim figure wali ldki XXL size phnugi ky" },
+          { name: "Dikcha Patel", stars: 5, date: "1 Nov 2026", text: "Bohot accha kapda hai quality bhi bohot achi he" },
+          { name: "Ravindra Singh", stars: 4, date: "3 Nov 2026", text: "Achha hai mujhako yeh achha laga" },
+          { name: "Verified Buyer", stars: 5, date: "11 Nov 2026", text: "Very nice" },
+          { name: "Nainatanti Tanti", stars: 5, date: "10 Nov 2026", text: "So beautiful so elegant justtt looking like aa wowww" }
         ]
       };
 
@@ -2290,10 +2306,17 @@
           opts.forEach(function (opt) {
             var b = document.createElement("button");
             b.type = "button";
-            b.className = "size-chip" + (selectedSize && selectedSize.size === opt.size ? " active" : "");
-            b.setAttribute("data-size", opt.size);
-            b.setAttribute("aria-pressed", selectedSize && selectedSize.size === opt.size ? "true" : "false");
-            b.innerHTML = "<span>" + opt.size + '</span><span class="sc-price">' + inr(opt.price) + "</span>";
+            if (opt.oos) {
+              b.className = "size-chip oos";
+              b.disabled = true;
+              b.setAttribute("aria-disabled", "true");
+              b.innerHTML = '<span class="sc-size">' + opt.size + '</span><span class="sc-price">Out of stock</span>';
+            } else {
+              b.className = "size-chip" + (selectedSize && selectedSize.size === opt.size ? " active" : "");
+              b.setAttribute("data-size", opt.size);
+              b.setAttribute("aria-pressed", selectedSize && selectedSize.size === opt.size ? "true" : "false");
+              b.innerHTML = "<span>" + opt.size + '</span><span class="sc-price">' + inr(opt.price) + "</span>";
+            }
             box.appendChild(b);
           });
         } else {
@@ -2358,7 +2381,7 @@
         if (!opts) return;
         var name = chip.getAttribute("data-size");
         for (var i = 0; i < opts.length; i++) {
-          if (opts[i].size === name) selectedSize = opts[i];
+          if (opts[i].size === name && !opts[i].oos) selectedSize = opts[i];
         }
         renderSizeChips(current);
         document.getElementById("pdPrice").textContent = inr(unitPrice());
@@ -2976,7 +2999,7 @@
             '<p class="rev-text">' + rv.text + "</p></article>";
         }).join("");
         listBox.hidden = list.length === 0;
-        if (list.length > 5 || p.code === "BD015" || p.code === "BD128" || p.code === "BD129" || p.code === "BD132" || p.code === "BD133" || p.code === "BD134" || p.code === "BD135" || p.code === "BD136" || p.code === "BD138" || p.code === "BD139" || p.code === "BD140" || p.code === "BD142" || p.code === "BD143") {
+        if (list.length > 5 || p.code === "BD015" || p.code === "BD128" || p.code === "BD129" || p.code === "BD132" || p.code === "BD133" || p.code === "BD134" || p.code === "BD135" || p.code === "BD136" || p.code === "BD138" || p.code === "BD139" || p.code === "BD140" || p.code === "BD142" || p.code === "BD143" || p.code === "BD144") {
           moreBtn.hidden = false;
           moreBtn.textContent = "View all reviews";
           moreBtn.setAttribute("data-expanded", "false");
