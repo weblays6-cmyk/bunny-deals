@@ -71,6 +71,10 @@
         flex-wrap: wrap;
       }
       .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: .6rem;
+        flex: none;
         font-size: 1.45rem;
         font-weight: 800;
         letter-spacing: -.02em;
@@ -79,6 +83,14 @@
         white-space: nowrap;
         line-height: 1;
         cursor: pointer;
+      }
+      .logo img {
+        width: 60px;
+        height: 60px;
+        flex: none;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #fff;
       }
       .logo .deals { color: #6ee7b7; }
       .logo small {
@@ -841,8 +853,10 @@
       @media (max-width: 760px) {
         body { overflow-x: clip; padding-bottom: 4.9rem; }
         .topbar-inner { gap: .55rem; padding: .6rem .8rem; }
-        .logo { font-size: 1.25rem; }
-        .search { order: 3; flex: 1 1 100%; border-radius: 999px; }
+        .logo { font-size: 1.25rem; gap: .5rem; }
+        .logo img { width: 48px; height: 48px; }
+        .top-note { display: none; }
+        .search { order: 3; flex: 1 1 100%; width: 100%; border-radius: 999px; }
         .search input { padding: 0 1rem; font-size: 16px; }
         .chips {
           flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
